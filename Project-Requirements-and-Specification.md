@@ -46,4 +46,5 @@
 ## Abstract
 'Before Sunrise' is a place based volatile chat service. The only way for users to participate in a channel, created by the manger, is to scan the QR code. This means that the scope of this service can be restricted to a specific place only where users can scan the QR code. The manager can set the time limit of the channel, and the channel is initialized after a predetermined time limit. This ensures that all conversations within the channel are volatile. The fact that chats are no longer maintained after the time limit and that those who use the chat service are in the same space provides users with 'secret' and 'friendly' experience. These characteristics are not common in widely used services such as 'Kakao Talk' and 'Facebook Messenger.' On the contrary, when people want to communicate with others in a specific space only, they will be more interested in 'Before Sunrise' than those services. The NEW chat service, 'Before Sunrise,' is ATTRACTIVE to users in that it makes users experience further with the place, and this also is BENEFICIAL to the manager in that it would be a factor in bringing more people to the place.
 
-##UI
+## UI
+![image](https://user-images.githubusercontent.com/37106318/46522698-765dcb80-c8be-11e8-99a8-637113fc69ce.png)
