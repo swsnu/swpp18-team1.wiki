@@ -1,4 +1,4 @@
-## **User story** of the Manager
+## User story of the Manager
 1. The manager uses the service for the purpose of opening a chat channel.
 2. The manager can access the service by entering the url of the service.
 3. The manager  can register by entering the name, mail, and authentication key.
@@ -13,7 +13,7 @@
 12. The entire chat takes place through the channel's own chat feature.
 13. The manager can create a 1:1 chat room with the users.
 
-## **User story** of the User
+## User story of the User
 1. Users canc access the service by taking a picture of the QR code displayed in front of the shop.
 2. The entire chat room is connected immediately after taking a picture.
 3. Users should register the profile picture and nickname to be used in the chat room.
