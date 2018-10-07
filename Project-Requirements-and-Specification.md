@@ -16,8 +16,10 @@ Rev. 1.0 2018-10-07 - initial version
 
 
 ## Customer
-- Manager: A person who wants to open a chat service at the place where he or she operates to support communication between users.
-- Users: People who want to communicate with other users by using the chat service in the place where they are.
+### Manager
+- A person who wants to open a chat service at the place where he or she operates to support communication between users.
+### Users
+- People who want to communicate with other users by using the chat service in the place where they are.
 
 
 ## Competitive Landscape
@@ -55,7 +57,7 @@ Rev. 1.0 2018-10-07 - initial version
     - The entire chat room takes place through the channel.
     - The manager can create a 1:1 chat room with the users.
 
-### User story of User
+### User story of Users
 1. Users can access the service by scanning the QR code displayed in front of the place.
 2. The entire chat room is connected immediately after scanning QR code.
 3. Users should register the profile picture and nickname to be used in the chat service.
