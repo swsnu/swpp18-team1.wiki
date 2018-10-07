@@ -23,7 +23,7 @@ Rev. 1.0 2018-10-07 - initial version
 
 
 ## Competitive Landscape
-### 'Muel'
+### 'MUEL'
 - It is a self-developed chat application in the pub 'Muel,' which is based on Sinchon.
 - They provide their iPads for each table, and users can register their profiles.
 - Users can check profiles of other users and send a request to chat with people they like.
