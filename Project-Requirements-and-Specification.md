@@ -32,10 +32,10 @@ Rev. 1.0 2018-10-07 - initial version
 ### Distinctions
 - 'Muel' is an internal application.
     - It is used only in the chain of bars called 'MUEL,' it can not be used in other bars.
--'Muel' is an installing application.
+- 'Muel' is an installing application.
     -  iPads with the application installed is essential.
     - The service is not available when leaving the pub.
--'Before Sunrise' is not tied to a particular site.
+- 'Before Sunrise' is not tied to a particular site.
     - It is widely applicable to other services that hope to run a similar service as 'Muel'.
 - 'Before Sunrise' is a web application.
     - It can be used on all devices that can access the browser.
