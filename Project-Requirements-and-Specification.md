@@ -1,14 +1,22 @@
 # Before Sunrise
-## Requirements and Specification Document
-## 05/10/2018, version 1.0
+**Requirements and Specification Document**
+#05/10/2018, version 1.0
 
-## Abstract
+
+## Project Abstract
 'Before Sunrise' is a place based volatile chat service. The only way for users to participate in a channel, created by the manger, is to scan the QR code. This means that the scope of this service can be restricted to a specific place only where users can scan the QR code. The manager can set the time limit of the channel, and the channel is initialized after a predetermined time limit. This ensures that all conversations within the channel are volatile. The fact that chats are no longer maintained after the time limit and that those who use the chat service are in the same space provides users with 'secret' and 'friendly' experience. These characteristics are not common in widely used services such as 'Kakao Talk' and 'Facebook Messenger.' On the contrary, when people want to communicate with others in a specific space only, they will be more interested in 'Before Sunrise' than those services. The NEW chat service, 'Before Sunrise,' is ATTRACTIVE to users in that it makes users experience further with the place, and this also is BENEFICIAL to the manager in that it would be a factor in bringing more people to the place.
+
 
 ## Document Revision History
 ```
 Rev. 1.0 2018-10-05 - initial version
 ```
+
+
+## Customer
+tbd
+
+
 ## Competitive Landscape
 ### 'Muel'
 - It is a self-developed chat application in the pub 'Muel,' which is based on Sinchon.
@@ -28,7 +36,7 @@ Rev. 1.0 2018-10-05 - initial version
     - It can be used on all devices that can access the browser.
     - Users can access it through their own mobile phone, so providers have more chances related to UX.
 
-## User Story
+## User Stories
 ### User story of Manager
 1. The manager uses the service for the purpose of opening a chat channel.
 2. The manager can access the service by entering the url of the channel.
@@ -55,5 +63,5 @@ Rev. 1.0 2018-10-05 - initial version
 8. If users do not want to contact with a specific user, users can block him. (+)
 9. When the channel is closed, it is removed entirely from the service.
 
-## UI
+## User Interface Requirements
 ![image](https://user-images.githubusercontent.com/37106318/46522698-765dcb80-c8be-11e8-99a8-637113fc69ce.png)
