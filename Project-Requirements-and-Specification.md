@@ -2,7 +2,7 @@
 
 **Requirements and Specification Document**
 
-**05/10/2018, version 1.0**
+**07/10/2018, version 1.0**
 
 
 ## Project Abstract
@@ -11,7 +11,7 @@
 
 ## Document Revision History
 ```
-Rev. 1.0 2018-10-05 - initial version
+Rev. 1.0 2018-10-07 - initial version
 ```
 
 
