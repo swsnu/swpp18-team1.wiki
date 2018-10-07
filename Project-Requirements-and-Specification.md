@@ -36,7 +36,7 @@ Rev. 1.0 2018-10-07 - initial version
     -  iPads with the application installed is essential.
     - The service is not available when leaving the pub.
 - 'Before Sunrise' is not tied to a particular site.
-    - It is widely applicable to other services that hope to run a similar service as 'Muel'.
+    - It is widely applicable to other services that hope to run a similar service as 'MUEL'.
 - 'Before Sunrise' is a web application.
     - It can be used on all devices that can access the browser.
     - Users can access it through their own mobile phone, so providers have more chances related to UX.
