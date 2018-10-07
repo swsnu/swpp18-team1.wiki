@@ -16,7 +16,8 @@ Rev. 1.0 2018-10-07 - initial version
 
 
 ## Customer
-tbd
+- Manager: A person who wants to open a chat service at the place where he or she operates to support communication between users.
+- Users: People who want to communicate with other users by using the chat service in the place where they are.
 
 
 ## Competitive Landscape
