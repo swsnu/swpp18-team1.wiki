@@ -1,19 +1,18 @@
 #### The functionality and the requirement for each page are described as below, We separate view into Master and User by user type.
 
-TODO: url 적기
-
 ## Master views
-### 1. Master Sign up
+### 1. Master Sign up ('/sign_up')
 - sign up a new user (master)
 - get e-mail, password, validation key as user inputs
 - can sign only validation key is valid
 - validation key is hash key we provided in advance
 - after click 'Sign up' button
- - if success -> move to Master Sign in page
- - if fail -> stay in Master Sign up page
+  - if success -> move to Master Sign in page
+  - if fail -> stay in Master Sign up page
+- if user is not logged in, user forced to this page
 - About us: describe about Before Sunrise service by text
 
-### 2. Master Sign in
+### 2. Master Sign in ('/sign_in')
 - sign in user (master)
 - get e-mail, password key as user inputs
 - after click 'Sign in' button
@@ -24,24 +23,24 @@ TODO: url 적기
 - after click 'Sign up' button
  - move to Sign up page
 
-### 3. Generate 
+### 3. Generate ('/generate')
 - generate channels
 - get channel_name, duration as user inputs
 - after click 'Gererate' button
  - move to Main page
 
-### 4. Main 
+### 4. Main ('/')
 - after click 'QR' button 
  - move to Show QR page
 - after click 'Channel' button 
  - move to Channel-Default page
 
-### 5. Show QR page
+### 5. Show QR page ('/qr')
 - displaying QR code 
 - when user enter this page, user enforced to fullscreen mode
 - this page is for device using only for displaying QR code (e.g. Ipad)
 
-### 6. Channel-Default
+### 6. Channel-Default ('/channel/#channel_id')
 - public chatting channel
 - display current user name
 - display list of users available for chatting
@@ -56,7 +55,7 @@ TODO: url 적기
 - after click user profile of user_list 
  - move to Channel-DirectMessage
 
-### 6'. Channel-DirectMessage 
+### 6'. Channel-DirectMessage ('/channel/#channel_id')
 - one to one chatting channel
 - display activated user with highlight-box
 - display snippets with activated user
@@ -69,15 +68,15 @@ TODO: url 적기
  - move to Channel-Default
 
 ## User views
-### 1. Show QR
+### 1. Show QR ('/qr')
 - user enter into service via only QR in this page
 - after picture QR 
  - move to User Access Page 
 
-### 2. User Access
+### 2. User Access ('/access')
 - after click 'Access in' button
  - move to Channel-Default
 
-### 3. Expired
+### 3. Expired ('/expired')
 - showing when duration is over
 - user should access via other QR to use service
