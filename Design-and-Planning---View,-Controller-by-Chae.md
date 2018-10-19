@@ -1,7 +1,6 @@
 #### The functionality and the requirement for each page are described as below, We separate view into Master and User by user type.
 
 TODO: url 적기
-Chat -> Channel
 
 ## Master views
 ### 1. Master Sign up
@@ -48,6 +47,7 @@ Chat -> Channel
 - display list of users available for chatting
 - display users conversation
 - display duration of channels
+- display user whose message is yet not read with green light besides profile
 - get snippets as user inputs
 - after click 'Send' button 
  - snippets are sent to public-snippet-board
@@ -58,8 +58,26 @@ Chat -> Channel
 
 ### 6'. Channel-DirectMessage 
 - one to one chatting channel
+- display activated user with highlight-box
+- display snippets with activated user
 - same page of Channel-Default, but different in snippet-board
 - after click user profile of user_list 
- - activate direct-snippet-board 
-### 8. Main 
-### 9. Main 
+ - activate direct-snippet-board with that user
+- after click 'Send' button 
+ - snippets are sent to direct-snippet-board
+- after click 'Public' button
+ - move to Channel-Default
+
+## User views
+### 1. Show QR
+- user enter into service via only QR in this page
+- after picture QR 
+ - move to User Access Page 
+
+### 2. User Access
+- after click 'Access in' button
+ - move to Channel-Default
+
+### 3. Expired
+- showing when duration is over
+- user should access via other QR to use service
