@@ -1,3 +1,4 @@
+--------
 #### The functionality and the requirement for each page are described as below, We separate view into Master and User by user type.
 
 ## Master views
