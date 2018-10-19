@@ -31,13 +31,13 @@
 - generate channels
 - get channel_name, duration as user inputs
 - after click 'Gererate' button
- - move to Main page
+  - move to Main page
 
 ### 4. Main ('/')
 - after click 'QR' button 
- - move to Show QR page
+  - move to Show QR page
 - after click 'Channel' button 
- - move to Channel-Default page
+  - move to Channel-Default page
 
 ### 5. Show QR page ('/qr')
 - displaying QR code 
@@ -53,11 +53,11 @@
 - display user whose message is yet not read with green light besides profile
 - get snippets as user inputs
 - after click 'Send' button 
- - snippets are sent to public-snippet-board
+  - snippets are sent to public-snippet-board
 - after click 'Logout' button 
- - move to Master Sign in page
+  - move to Master Sign in page
 - after click user profile of user_list 
- - move to Channel-DirectMessage
+  - move to Channel-DirectMessage
 
 ### 6'. Channel-DirectMessage ('/channel/#channel_id')
 - one to one chatting channel
@@ -65,21 +65,21 @@
 - display snippets with activated user
 - same page of Channel-Default, but different in snippet-board
 - after click user profile of user_list 
- - activate direct-snippet-board with that user
+  - activate direct-snippet-board with that user
 - after click 'Send' button 
- - snippets are sent to direct-snippet-board
+  - snippets are sent to direct-snippet-board
 - after click 'Public' button
- - move to Channel-Default
+  - move to Channel-Default
 
 ## User views
 ### 1. Show QR ('/qr')
 - user enter into service via only QR in this page
 - after picture QR 
- - move to User Access Page 
+  - move to User Access Page 
 
 ### 2. User Access ('/access')
 - after click 'Access in' button
- - move to Channel-Default
+  - move to Channel-Default
 
 ### 3. Expired ('/expired')
 - showing when duration is over
