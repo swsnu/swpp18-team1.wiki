@@ -1,3 +1,6 @@
+![beforesunrise_view_1019_chae_imgae_1 001](https://user-images.githubusercontent.com/26604035/47231335-91285800-d407-11e8-82b5-e41eccda4ce1.png)
+![beforesunrise_view_1019_chae_image_2 001](https://user-images.githubusercontent.com/26604035/47231331-908fc180-d407-11e8-9901-f20394dc1302.png)
+![beforesunrise_view_1019_chae_image_3 001](https://user-images.githubusercontent.com/26604035/47231333-91285800-d407-11e8-9390-6196355a3457.png)
 --------
 #### The functionality and the requirement for each page are described as below, We separate view into Master and User by user type.
 
