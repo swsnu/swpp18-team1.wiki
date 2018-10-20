@@ -44,7 +44,7 @@
 - when user enter this page, user enforced to fullscreen mode
 - this page is for device using only for displaying QR code (e.g. Ipad)
 
-### 6. Channel-Default ('/channel/#channel_id')
+### 6. Channel-Default ('/channel/:channel_id')
 - public chatting channel
 - display current user name
 - display list of users available for chatting
@@ -59,7 +59,7 @@
 - after click user profile of user_list 
   - move to Channel-DirectMessage
 
-### 6'. Channel-DirectMessage ('/channel/#channel_id')
+### 6'. Channel-DirectMessage ('/channel/:channel_id')
 - one to one chatting channel
 - display activated user with highlight-box
 - display snippets with activated user
