@@ -1,3 +1,4 @@
+### View
 ![beforesunrise_view_1019_chae_imgae_1 001](https://user-images.githubusercontent.com/26604035/47231335-91285800-d407-11e8-82b5-e41eccda4ce1.png)
 ![beforesunrise_view_1019_chae_image_2 001](https://user-images.githubusercontent.com/26604035/47231331-908fc180-d407-11e8-9901-f20394dc1302.png)
 ![beforesunrise_view_1019_chae_image_3 001](https://user-images.githubusercontent.com/26604035/47231333-91285800-d407-11e8-9390-6196355a3457.png)
@@ -84,3 +85,11 @@
 ### 3. Expired ('/expired')
 - showing when duration is over
 - user should access via other QR to use service
+
+### Controller
+![controller](https://user-images.githubusercontent.com/26604035/47256496-7106a080-d4bc-11e8-9ad4-9632b69d0d7c.png)
+
+Controller connect View and Model via APIs
+Left side is lists of View Pages, and Right Side is lists of Models
+Right arrow means API calls in View. API request sent to Controller with request parameters, and it described in right arrow
+Left arrow means response of Controller. According to API request, controller conduct logics and it sent response back to views. Left arrow means this response and response data is described
