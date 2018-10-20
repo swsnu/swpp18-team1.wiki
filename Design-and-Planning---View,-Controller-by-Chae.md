@@ -39,7 +39,7 @@
 - after click 'Channel' button 
   - move to Channel-Default page
 
-### 5. Show QR page ('/qr')
+### 5. Show QR page ('/qr/:channel_hash')
 - displaying QR code 
 - when user enter this page, user enforced to fullscreen mode
 - this page is for device using only for displaying QR code (e.g. Ipad)
@@ -72,7 +72,7 @@
   - move to Channel-Default
 
 ## User views
-### 1. Show QR ('/qr')
+### 1. Show QR ('/qr/:channel_hash')
 - user enter into service via only QR in this page
 - after picture QR 
   - move to User Access Page 
