@@ -131,7 +131,7 @@ Left arrow means response of Controller. According to API request, controller co
 
 ## Implementation Deatils
 
-### Django restful API 
+### backend design
 For functions other than chatting, the data exchange between the frontend and the backend using the HTTP protocol consists of the following restful APIs.
 
 | Model         | API                | GET                                           | POST               | PUT  | DELETE |
@@ -143,7 +143,7 @@ For functions other than chatting, the data exchange between the frontend and th
 | DirectMessage | /dm/:channel_hash            | get specific direct message (giver, receiver) | x                  | x    | x      |
 | Snippet       | /snippet/:type/:id | get snippets by snippet able type & id        | x                  | x    | x      |
 
-### Websocket Protocol
+### Websocket protocol design
 
 The requirements of the chat service of this project are as follows.
 - If a user arrives at a channel and watches a channel, or when they send a chat, they will be informed that a chat has been created that they did not see on the channel.
@@ -159,7 +159,7 @@ To satisfy the above requirements, the type and protocol of the data to be used 
 ```
 {event: integer,
 data: object,
-status: integer (exists only if it is response from server)}
+status: integer (It exists only when the user sends a message and there is a response about the success of the message.)}
 ```
 The event determines which request or response is sent. Data contains the result value of the event or reference value. The following list is the event list for the request or response.
 
