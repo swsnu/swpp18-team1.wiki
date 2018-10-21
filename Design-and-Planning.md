@@ -1,4 +1,4 @@
-# System Architecture
+## System Architecture
 The following is the MVC model.
 <img width="789" alt="2018-10-21 9 35 11" src="https://user-images.githubusercontent.com/18095606/47267047-4dedf680-d579-11e8-8ab1-78e96baa0bb3.png">
 
@@ -9,7 +9,7 @@ The chatting system of this project uses web socket without using http used in e
 <img width="416" alt="2018-10-21 9 35 29" src="https://user-images.githubusercontent.com/18095606/47267045-4af30600-d579-11e8-87fd-0a8a904e9648.png">
 
 
-# Model 
+## Model 
 Below is the ER diagram showing the columns and relationships of the model.
 <img width="486" alt="2018-10-19 10 43 54" src="https://user-images.githubusercontent.com/18095606/47221908-7f878600-d3f0-11e8-8c03-c22b6d6906c9.png">
 
@@ -33,54 +33,54 @@ Below is the ER diagram showing the columns and relationships of the model.
 
 
 
-# View
+## View
 ![beforesunrise_view_1019_chae 001](https://user-images.githubusercontent.com/26604035/47265518-090b9500-d564-11e8-9553-19235e8bd982.png)
 ![beforesunrise_view_1019_chae 002](https://user-images.githubusercontent.com/26604035/47265519-090b9500-d564-11e8-86e0-2f8503835f34.png)
 ![beforesunrise_view_1019_chae 003](https://user-images.githubusercontent.com/26604035/47265520-09a42b80-d564-11e8-8e5c-e5aa2387847d.png)
 --------
-#### The functionality and the requirement for each page are described as below, We separate view into Master and User by user type.
+#### The functionality and the requirement for each page are described as below, We separate view into Manager and User by user type.
 
-## Master views
-### 1. Master Sign up ('/sign_up')
-- sign up a new user (master)
+### Manager views
+#### 1. Manager Sign up ('/sign_up')
+- sign up a new user (manager)
 - get e-mail, password, validation key as user inputs
 - can sign only validation key is valid
 - validation key is hash key we provided in advance
 - after click 'Sign up' button
-  - if success -> move to Master Sign in page
-  - if fail -> stay in Master Sign up page
+  - if success -> move to Manager Sign in page
+  - if fail -> stay in Manager Sign up page
 - if user is not logged in, user forced to this page
 - About us: describe about Before Sunrise service by text
 
-### 2. Master Sign in ('/sign_in')
-- sign in user (master)
+#### 2. Manager Sign in ('/sign_in')
+- sign in user (manager)
 - get e-mail, password key as user inputs
 - after click 'Sign in' button
   - if success -> 
       - if user has channels -> move to Main page
       - else (don't have channels) -> move to Generate page
-  - else (fail) -> stay in Master Sign in page
+  - else (fail) -> stay in manager Sign in page
 - after click 'Sign up' button
  - move to Sign up page
 
-### 3. Generate ('/generate')
+#### 3. Generate ('/generate')
 - generate channels
 - get channel_name, duration as user inputs
 - after click 'Gererate' button
   - move to Main page
 
-### 4. Main ('/')
+#### 4. Main ('/')
 - after click 'QR' button 
   - move to Show QR page
 - after click 'Channel' button 
   - move to Channel-Default page
 
-### 5. Show QR page ('/qr/:channel_hash')
+#### 5. Show QR page ('/qr/:channel_hash')
 - displaying QR code 
 - when user enter this page, user enforced to fullscreen mode
 - this page is for device using only for displaying QR code (e.g. Ipad)
 
-### 6. Channel-Default ('/channel/:channel_hash')
+#### 6. Channel-Default ('/channel/:channel_hash')
 - public chatting channel
 - display current user name
 - display list of users available for chatting
@@ -91,11 +91,11 @@ Below is the ER diagram showing the columns and relationships of the model.
 - after click 'Send' button 
   - snippets are sent to public-snippet-board
 - after click 'Logout' button 
-  - move to Master Sign in page
+  - move to Manager Sign in page
 - after click user profile of user_list 
   - move to Channel-DirectMessage
 
-### 6'. Channel-DirectMessage ('/channel/:channel_hash')
+#### 6'. Channel-DirectMessage ('/channel/:channel_hash')
 - one to one chatting channel
 - display activated user with highlight-box
 - display snippets with activated user
@@ -107,21 +107,21 @@ Below is the ER diagram showing the columns and relationships of the model.
 - after click 'Public' button
   - move to Channel-Default
 
-## User views
-### 1. Show QR ('/qr/:channel_hash')
+### User views
+#### 1. Show QR ('/qr/:channel_hash')
 - user enter into service via only QR in this page
 - after picture QR 
   - move to User Access Page 
 
-### 2. User Access ('/access')
+#### 2. User Access ('/access')
 - after click 'Access in' button
   - move to Channel-Default
 
-### 3. Expired ('/expired')
+#### 3. Expired ('/expired')
 - showing when duration is over
 - user should access via other QR to use service
 
-### Controller
+## Controller
 
 ![beforesunrise_view_1019_chae 005](https://user-images.githubusercontent.com/26604035/47265532-3c4e2400-d564-11e8-8c90-3169c42a9a45.png)
 Controller connect View and Model via APIs
@@ -129,9 +129,9 @@ Left side is lists of View Pages, and Right Side is lists of Models
 Right arrow means API calls in View. API request sent to Controller with request parameters, and it described in right arrow
 Left arrow means response of Controller. According to API request, controller conduct logics and it sent response back to views. Left arrow means this response and response data is described
 
+## Implementation Deatils
 
-
-# Django restful API 
+### Django restful API 
 For functions other than chatting, the data exchange between the frontend and the backend using the HTTP protocol consists of the following restful APIs.
 
 | Model         | API                | GET                                           | POST               | PUT  | DELETE |
@@ -143,7 +143,7 @@ For functions other than chatting, the data exchange between the frontend and th
 | DirectMessage | /dm/:channel_hash            | get specific direct message (giver, receiver) | x                  | x    | x      |
 | Snippet       | /snippet/:type/:id | get snippets by snippet able type & id        | x                  | x    | x      |
 
-# Websocket Protocol
+### Websocket Protocol
 
 The requirements of the chat service of this project are as follows.
 - If a user arrives at a channel and watches a channel, or when they send a chat, they will be informed that a chat has been created that they did not see on the channel.
