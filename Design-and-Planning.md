@@ -147,10 +147,10 @@ For functions other than chatting, the data exchange between the frontend and th
 
 The requirements of the chat service of this project are as follows.
 - If a user arrives at a channel and watches a channel, or when they send a chat, they will be informed that a chat has been created that they did not see on the channel.
-- When another user C sends a DirectMessage (DM) when the user A is connected to the channel and another user B is in the whole chat mode, the DM with the C informs that there is a new chat.
-When user A is connected to the channel and is chatting with another user B, if B sends a DM, the chat contents can be checked in the DM window.
-- If the user sends a DM to another user B when user A is connected to the channel, a new alarm for B is not generated for A.
-- If a user fails to send a message, a button is created next to the message to allow the user to resend or cancel the message.
+- When another user C sends a DirectMessage (DM) to user A doing DM with user B or seeing the channel, it informs to user A that there is a new chat in DM with C.
+- When user A is connected to the channel and is chatting with another user B, if B sends a DM, the chat contents can be checked in the DM window.
+- If user A sends a DM to another user B when user A is connected to the channel, a new alarm is not generated for A.
+- If a user fails to send a message, message is not send. but the user can resend the message.
 - When user A is connected to the channel, when new user B accesses, the information of B is added to the list of connected users and displayed to A.
 - When user A is connected to the channel, when user B logs out, information B is removed from the list of connected users and displayed to A.
 - When user A logs out while performing DM with user B, information of user A is removed from user A's list, and a message indicating that user A has logged out is displayed in DM.
