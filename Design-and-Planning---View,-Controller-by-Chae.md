@@ -87,7 +87,8 @@
 - user should access via other QR to use service
 
 ### Controller
-![controller](https://user-images.githubusercontent.com/26604035/47256496-7106a080-d4bc-11e8-9ad4-9632b69d0d7c.png)
+
+![Uploading BeforeSunrise_view_1019_chae.005.png…]()
 
 Controller connect View and Model via APIs
 Left side is lists of View Pages, and Right Side is lists of Models
