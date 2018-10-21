@@ -1,5 +1,36 @@
 ## System Architecture
 The following is the MVC model.
+<img width="789" alt="2018-10-21 9 35 11" src="https://user-images.githubusercontent.com/18095606/47267047-4dedf680-d579-11e8-8ab1-78e96baa0bb3.png">
+
+In the basic MVC structure, an http request is exchanged with a view, and the view sends an http request to the django api server to receive the model data in a json format. Details of the controller will be discussed below.
+
+The chatting system of this project uses web socket without using http used in existing MVC. For the chat service, the client and Django server communicate with websocket as shown in the figure below. The Django server will use Redis as a data server for broadcasting chats. Details of the Web Sockets protocol are described below.
+
+<img width="416" alt="2018-10-21 9 35 29" src="https://user-images.githubusercontent.com/18095606/47267045-4af30600-d579-11e8-87fd-0a8a904e9648.png">
+
+
+## Model 
+Below is the ER diagram showing the columns and relationships of the model.
+<img width="486" alt="2018-10-19 10 43 54" src="https://user-images.githubusercontent.com/18095606/47221908-7f878600-d3f0-11e8-8c03-c22b6d6906c9.png">
+
+(In fact, the snippetable_id is one. In the ERDPlus tool, we can only express it as two.)
+
+### Model column Description
+- User: Email and password are used to sign up as a manager. When not in the manager, channel_id is the id of the channel the user is connected to. image is used as the profile image address.
+- Channel: Manager_id  is the id of the user managing the channel. name is the name of the channel, and duration is the duration of the channel.
+- DirectMessage: Sender_id is the id of the user who sent the direct message and receiver_id is the id of the user who received the direct message.
+- Snippet: The snippet_type is a column that identifies whether the snippet_type is an manger's announcement or a general conversation. snippetable_id is the id of the table referenced by the snippet, and snippetable_type is the name of the referencing table. User_id is the id of the user who sent the snippet. content is the content of the conversation entered by the user.
+
+### Relationship Description
+- When the user is a manager (is_manager = true), it has a 1: 1 relationship with the channel.
+- When the user is not a manager (is_manager = false), it is a 1: N relationship with the Channel.
+- User is 1: N relationship with Direct Message sent from sender's point of view.
+- User is a 1: N relationship with Direct Message received from the perspective of the receiver.
+- User and Snippet are in 1: N relationship.
+- User model is User: User using Direct Message model is M: N relationship.
+- Channel and Snippet are 1: N if snippetable_id = channel_id and snippetable_type = Channel.
+- Direct Message and Snippet are 1: N if snippetable_id = direct_message_id and snippetable_type = Direct Message.
+
 
 
 ## View
