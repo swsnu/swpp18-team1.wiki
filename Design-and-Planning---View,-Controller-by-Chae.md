@@ -133,7 +133,7 @@ Left arrow means response of Controller. According to API request, controller co
 
 
 # Django restful API 
-For functions other than chatting, the data exchange between the frontend and the backend using the HTTP protocol consists of the following Restful APIs.
+For functions other than chatting, the data exchange between the frontend and the backend using the HTTP protocol consists of the following restful APIs.
 
 | Model         | API                | GET                                           | POST               | PUT  | DELETE |
 | ------------- | ------------------ | --------------------------------------------- | ------------------ | ---- | ------ |
@@ -145,3 +145,37 @@ For functions other than chatting, the data exchange between the frontend and th
 | Snippet       | /snippet/:type/:id | get snippets by snippet able type & id        | x                  | x    | x      |
 
 # Websocket Protocol
+
+The requirements of the chat service of this project are as follows.
+- If a user arrives at a channel and watches a channel, or when they send a chat, they will be informed that a chat has been created that they did not see on the channel.
+- When another user (C) sends a DirectMessage (DM) when the user A is connected to the channel and another user B is in the whole chat mode, the DM with the C informs that there is a new chat.
+When user A is connected to the channel and is chatting with another user B, if B sends a DM, the chat contents can be checked in the DM window.
+- If the user sends a DM to another user B when (A) is connected to the channel, a new alarm for B is not generated for A.
+- If a user fails to send a message, a button is created next to the message to allow the user to resend or cancel the message.
+- When user A is connected to the channel, when new user B accesses, the information of B is added to the list of connected users and displayed to A.
+- When user A is connected to the channel, when user B logs out, information B is removed from the list of connected users and displayed to A.
+- When user A logs out while performing DM with user B, information of user A is removed from user A's list, and a message indicating that user A has logged out is displayed in DM.
+
+To satisfy the above requirements, the type and protocol of the data to be used in the Web socket are as follows.
+```
+{event: integer,
+data: object,
+status: integer (exists only if it is response from server)}
+```
+The event determines which request or response is sent. Data contains the result value of the event or reference value. The following list is the event list for the request or response.
+
+#### Client -> Server events (Request)
+1. SendChannelMessage: When the user sends a message from the channel. User's id and the content of the conversation are included in the data.
+2. SendNewDirectMessage: This is when user A sends a message to user B who did not have a direct message with the user(A). The data includes the user A's id, the user B's id, and the conversation contents.
+2. SendDirectMessage: User A sends a message to user B who was doing direct message with user A. The direct message's id and the content of the conversation are included in the data.
+
+#### Server -> Client events (Response)
+1. ReceiveChannelMessage: When user A is connected to the channel and another user B enters a conversation on the channel, A is the packet received. The data contains the contents of the received message and the user who sent the message.
+2. ReceiveDirectMessage: User A who has already done direct message with user B receives direct message from user B. data contains the contents of the message received and the ID of the direct message.
+3. ReceiveNewDirectMessage: User A who did not direct message with user B received user A's direct message. The data contains the contents of the received message and the Id of the user sending the direct message.
+4. MessageResult: This indicates whether the message sent by the user is successful or not. The data contains the event of the request that the user sent, the content of the conversation sent, and the status.
+The message state is the message data parsing error, server connection error (redis), And so on.
+5. NewUserConnect :This indicate that a new user has connected to the channel. The data contains information about the newly connected user.
+6. UserDelete : This indicate that the user connected to the channel has left the channel. data contains the logged out information.
+7. EndChannel: This indicate that the channel has expired. data contains channel information.
+
