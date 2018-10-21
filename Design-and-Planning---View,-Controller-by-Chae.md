@@ -1,4 +1,8 @@
-### View
+## System Architecture
+The following is the MVC model.
+
+
+## View
 ![beforesunrise_view_1019_chae 001](https://user-images.githubusercontent.com/26604035/47265518-090b9500-d564-11e8-9553-19235e8bd982.png)
 ![beforesunrise_view_1019_chae 002](https://user-images.githubusercontent.com/26604035/47265519-090b9500-d564-11e8-86e0-2f8503835f34.png)
 ![beforesunrise_view_1019_chae 003](https://user-images.githubusercontent.com/26604035/47265520-09a42b80-d564-11e8-8e5c-e5aa2387847d.png)
