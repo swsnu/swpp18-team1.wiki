@@ -123,8 +123,7 @@ Below is the ER diagram showing the columns and relationships of the model.
 
 ### Controller
 
-![Uploading BeforeSunrise_view_1019_chae.005.png…]()
-
+![beforesunrise_view_1019_chae 005](https://user-images.githubusercontent.com/26604035/47265532-3c4e2400-d564-11e8-8c90-3169c42a9a45.png)
 Controller connect View and Model via APIs
 Left side is lists of View Pages, and Right Side is lists of Models
 Right arrow means API calls in View. API request sent to Controller with request parameters, and it described in right arrow
