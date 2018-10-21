@@ -1,7 +1,7 @@
 ### View
-![beforesunrise_view_1019_chae_imgae_1 001](https://user-images.githubusercontent.com/26604035/47231335-91285800-d407-11e8-82b5-e41eccda4ce1.png)
-![beforesunrise_view_1019_chae_image_2 001](https://user-images.githubusercontent.com/26604035/47231331-908fc180-d407-11e8-9901-f20394dc1302.png)
-![beforesunrise_view_1019_chae_image_3 001](https://user-images.githubusercontent.com/26604035/47231333-91285800-d407-11e8-9390-6196355a3457.png)
+![beforesunrise_view_1019_chae 001](https://user-images.githubusercontent.com/26604035/47265518-090b9500-d564-11e8-9553-19235e8bd982.png)
+![beforesunrise_view_1019_chae 002](https://user-images.githubusercontent.com/26604035/47265519-090b9500-d564-11e8-86e0-2f8503835f34.png)
+![beforesunrise_view_1019_chae 003](https://user-images.githubusercontent.com/26604035/47265520-09a42b80-d564-11e8-8e5c-e5aa2387847d.png)
 --------
 #### The functionality and the requirement for each page are described as below, We separate view into Master and User by user type.
 
