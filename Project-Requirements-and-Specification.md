@@ -42,24 +42,24 @@ Rev. 1.1 2018-10-21 - update user stories & customers
 
 ## User Stories
 1. User can move to sign up page 
-- Given:  User who is not logged in is on the login page
-- When: User click the sign up button
-- Then: User can go to the main page.
+- Given: User who is not logged in is on the login page
+- When: The user click the sign up button
+- Then: The user can go to the main page.
 - Exception: When the logged in user tries to go to the sign up page, it goes to the main page.
 
 2. User can sign up for a manager
 - Given: User who is not logged in is on the sign up page
-- When: Use enter email and password, press the submit button, and the user is successfully created.
-- Then: user go to the main page.
+- When: The user enter email and password, press the submit button, and the user is successfully created.
+- Then: The user go to the main page.
 - Exception: If the entered value does not match the format and the user can not be created, the user will stay on the sign up page and inform the user what is wrong.
 
 3. User can log in as a manager
 - Given: User who is not logged in is on the login page
 - When: Successful login after entering email and password
-- Then: User go to the main page.
+- Then: The user go to the main page.
 - Exception: If the input value is not correct, notify the user and stay on the login page.
 
-4. The manager can log out.
+4. Manager can log out.(Manager is a user who is sign in as manager)
 - Given: The manger is on the main page after logging into the site.
 - When: The manager press the Logout button.
 - Then: The user go to the sign in page.
@@ -95,8 +95,8 @@ Rev. 1.1 2018-10-21 - update user stories & customers
 - Exception: When there is no channel created, the manager try to connect with QR code view, the manager will be informed that there is no channel created and does not move the channel page.
  
 10. User can connect to channel access view via QR code
-- Given: There is a QR code that can be connected to a channel that has not expired
-- When: The user read QR code in the user's reader
+- Given: There is a QR code that can be connected to a channel that has not expired.
+- When: User read QR code in the user's reader
 - Then: The user go to the page where can enter his user profile before entering the channel page.
 - Exception: If user try to connect with an expired channel or a QR code over a period of time, the user will go to an error page that tells you that it does not exist.
 
