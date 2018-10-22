@@ -250,3 +250,41 @@ The message state is the message data parsing error, server connection error (re
 6. UserDelete : This indicate that the user connected to the channel has left the channel. data contains the logged out information.
 7. EndChannel: This indicate that the channel has expired. data contains channel information.
 
+## Implementation Plan
+
+Divide the project implementation into the pages that fulfill the requirements of the project.
+- Sign Up: A page that allows users to sign up and log in.
+- Main: A page that allows you to create a channel and move it to a channel or to a QR Code view.
+- Channel: A page that allows the user to interact with other users
+- Channel New: Input form in which the administrator can create a new channel
+- Direct Message: A sub page that allows users to talk on a one-to-one basis.
+- User Access: A page with QR code to enter the channel
+
+The distribution of the view by sprint is as follows.
+- sprint 2: Main
+- sprint 3: Channel, New Channel
+- sprint 4: Direct Message, User Access
+- sprint 5: Sign Up
+
+The following table divides the implementation into functions and distributes them to the team members. Each row has a function to implement and an expected time to implement.
+
+| page           | feature                                                      | difficulties | time(mins) | sprint | person                 | Challenge |
+| -------------- | ------------------------------------------------------------ | ------------ | ---------- | ------ | ---------------------- | --------- |
+| Main           | All page routing                                             | 1            | 60         | 2      | 이경환                 |           |
+| Channel        | User can send message to the channel                         | 3            | 120        | 3      | 서동욱                |    django channel  setting    |
+| Channel        | User can see other new user's or deleted user's info of the channel | 3            | 120        | 3      | 서동욱                 |           |
+| Channel        | User can receive messages from the channel                   | 4            | 180        | 3      | 서동욱, 채경완         |     redis   |
+| Channel        | Manager can send notice to the manager's channel             | 2            | 90         | 3      | 이경환                 |           |
+| Channel        | User can see all snippets of the channel                     | 2            | 90         | 3      | 이경환                 |           |
+| Channel  New   | User can make an channel                                     | 2            | 90         | 3      | 채경완                 |           |
+| Direct Message | User can make direct meesage with other user                 | 3            | 120        | 4      | 서동욱                 |           |
+| Direct Message | User can send meesage in direct message                      | 2            | 90         | 4      | 이경환                 |           |
+| Direct Message | User can receive meessage in direct message                  | 2            | 90         | 4      | 채경완                 |           |
+| Direct Message | User can receive alram about new direct message or new snippet of channel | 4            | 180        | 4      | 서동욱, 이경환         |           |
+| User Access    | User can change profile or name and access to channel        | 2            | 90         | 4      | 채경완                 |           |
+| Sign Up        | User can make a manager account                              | 2            | 60         | 5      | 서동욱, 채경완 |           |
+| Sign Up        | User can sign In as a manager                                | 2            | 60         | 5      |  채경완, 이경환 |           |
+
+ 
+
+
