@@ -199,6 +199,9 @@ Left arrow means response of Controller. According to API request, controller co
 - getDMByReceiver(id: string) → Promise<DirectMessage>: Call backend API to get a specific DirectMessage using the id of receiver.
 - existConnection(id: string, id: string) → Promise<boolean>: Call backend API, and return the result.
 
+#### Frontend relations
+![image](https://user-images.githubusercontent.com/37106318/47270513-cb306000-d5a7-11e8-822a-0c0d7469820f.png)
+
 
 ### Backend design
 For functions other than chatting, the data exchange between the frontend and the backend using the HTTP protocol consists of the following restful APIs.
