@@ -131,7 +131,76 @@ Left arrow means response of Controller. According to API request, controller co
 
 ## Implementation Deatils
 
-### backend design
+### Frontend design
+
+#### Component
+![image](https://user-images.githubusercontent.com/37106318/47268110-93b1bb80-d587-11e8-96d0-62fee10993c1.png)
+1. ManagerSignIn
+- ngOnInit(): Call SignIn page with 2 inputs(email, password) and 3 buttons(sing_in, sign_up, about_us).
+- onClickSignInButton(email: string, password: string): Call signIn in UserService. If sign-in is accepted, redirect to NewChannel page or Main page along the existence of channel. If sign-in is rejected, alert the warning message.
+- onClickSignUpButton(): Redirect to ManagerSignUp page.
+- onClickAboutUsButton(): Redirect to AboutUs page.
+2. ManagerSingUp
+- ngOnInit(): Call SignUp page with 3 inputs(email, password, key) and 2 buttons(sign_up, about_us).
+- onClickSignUpButton(email: string, password: string, key: string): Call signUp in UserService. If sign-up is accepted, redirected to SignIn page. If sign-up is rejected, alert the warning message.
+- onClickAboutUsButton(): Redirect to AboutUs page.
+3. AboutUs
+- ngOnInit(): Call AboutUs page with 1 text(description) and 1 button(back). 
+- onClickBackButton(): Redirect to previous SignIn page.
+4. NewChannel
+- ngOnInit(): Call NewChannel page with 2 inputs(channel_name, channel_duration) and 2 buttons(channel_create, sign_out).
+- onClickChannelCreateButton(channel_name: string, channel_duration: string): Call createChannel in ChannelService. If channel-create is accepted, redirect to Main page. If channel-create is rejected, alert the warning message.
+- onClickSignOutButton(): Sign out and redirect to SignIn page.
+5. Main
+- ngOnInit(): Call Main page with 3 inputs(to_qr, to_chat, sign_out). 
+- onClickToQRButton(): Redirect to ShowQR page.
+- onClickToChannelButton(): Redirect to Channel page.
+- onClickSignOutButton(): Sign out and redirect to SignIn page.
+6. ShowQR
+- ngOnInit(): Call ShowQR page with 1 button(full_screen) and 1 text(description).
+- onClickFullScreenButton(): Change ShowQR page into full screen.
+7. Channel
+- ngOnInit(): Call Channel page with 1 text(time_limit), 1 UsersList(users_list), 1 DirectMessagesList(dms_list), 1 input(snippet_content) and 2 buttons(snippet_send, sign_out).
+- onClickSnippetSendButton(snippet_content: string): Send a snippet to backend.
+- terminateChannel(): When the time limit of the channel is over, it eliminates all the data of the channel and redirect to ExpiredChannel page.
+- onClickSignOutButton(): Sign out and redirect to SignIn page.
+8. UserAccess
+- ngOnInit(): Call UserAccess page with 1 image(profile_picture), 1 input(nickname) and 1 button(user_access). 
+- onClickUserAccessButton(profile_picture: image, nickname: string): Call signIn in UserService. If sign-in is accepted, redirect to Channel page. If sign-in is rejected, alert the warning message.
+9. ExpiredChannel 
+- ngOnInit(): Call ExpiredChannel page with 1 image(bomb) and 1 text(description).
+
+#### Subcomponent
+![image](https://user-images.githubusercontent.com/37106318/47264248-09009a80-d54e-11e8-9905-e59bfb500ade.png)
+1. UsersList
+- ngOnInit(): Call getUsers in UserService and show the list of users in the left side of Channel page at the initialization of the channel.
+- getUsers(): Call getUsers in UserService.
+- sortByAlarm(): Sort the list of users along alarms. Alarm means there are DMs between users and is shown by a green dot next to profile picture.
+2. DirectMessagesList
+- ngOnInit(): Call getDMByReceiver in DirectMessageService repeatedly and show alarms on the list of users.
+- getDMsById(id: string): Call getDMByReceiver in DirectMessageService and show the list of snippets in the right side of Channel page when a user clicks other users on the list of users.
+- setDMType(type: string): Set the type of a DM. It will be a notice or not.
+
+#### Service
+![image](https://user-images.githubusercontent.com/37106318/47268657-6a485e00-d58e-11e8-9f6c-8e07526bd611.png)
+1. UserService
+- signUp(email: string, password: string, key: string) → Promise<boolean>: Call backend API, and return the result.
+- signIn(email: string, password: string) → Promise<boolean>: Call backend API, and return the result.
+- signOut()→ Promise<boolean>: Call backend API, and return the result.
+- accessUser(profile_picture: image, nickname: string) → Promise<boolean>: Call backend API, and return the result.
+- getUsers() → Promise<string[]>: Call backend API to get the list of users.
+- getUserById(id: string) → Promise<User>: Call backend API to get a specific user. 
+2. ChannelService
+- createChannel(channel_name: string, channel_duration: date) → Promise<boolean>: Call backend API, and return the result.
+- terminateChannel() → Promise<boolean>: Call backend API, and return the result. 
+- showTimeLimit() → Promise<Date>: Call backend API, and return the result.
+3. DirectMessageService 
+- getDMBySender(id: string) → Promise<DirectMessage>: Call backend API to get a specific DirectMessage using the id of sender.
+- getDMByReceiver(id: string) → Promise<DirectMessage>: Call backend API to get a specific DirectMessage using the id of receiver.
+- existConnection(id: string, id: string) → Promise<boolean>: Call backend API, and return the result.
+
+
+### Backend design
 For functions other than chatting, the data exchange between the frontend and the backend using the HTTP protocol consists of the following restful APIs.
 
 | Model         | API                | GET                                           | POST               | PUT  | DELETE |
