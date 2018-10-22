@@ -1,3 +1,9 @@
+
+## Document Revision History
+```
+Rev. 1.0 2018-10-22 - initial version
+```
+
 ## System Architecture
 The following is the MVC model.
 <img width="789" alt="2018-10-21 9 35 11" src="https://user-images.githubusercontent.com/18095606/47267047-4dedf680-d579-11e8-8ab1-78e96baa0bb3.png">
