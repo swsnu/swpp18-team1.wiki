@@ -292,6 +292,31 @@ The following table divides the implementation into functions and distributes th
 | Sign Up        | User can make a manager account                              | 2            | 60         | 5      | 서동욱, 채경완 |           |
 | Sign Up        | User can sign In as a manager                                | 2            | 60         | 5      |  채경완, 이경환 |           |
 
- 
+ ## Testing Plan
+
+We would set up our testing from sprint 3, 
+
+We except our testing coverage up to 90%. 
+
+Details are below
+
+### Unit Testing
+
+- Tools 
+  - Angular
+    -  Jasmine: Javascript testing framework
+    - Karma: Test specific elements in Jasmine
+    - Travis CI: Test integration of project 
+  - Django
+    - Python unit test
+- Testing type
+  - Unit test
+    - We would test every single components and modules
+  - Functional test
+    - We would test RESTful APIS in MVC pattern.
+    - We would test WebSocket protocol in our Chat service
+  - Integration test
+    - Wr eould test our user stories.
+    - By using Travis CI, the integration test will force the code to merge successfully.
 
 
