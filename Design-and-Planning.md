@@ -95,23 +95,23 @@ Below is the ER diagram showing the columns and relationships of the model.
 - display users conversation
 - display duration of channels
 - display user whose message is yet not read with green light besides profile
-- get snippets as user inputs
+- get messages as user inputs
 - after click 'Send' button 
-  - snippets are sent to public-snippet-board
+  - messages are sent to public-message-board
 - after click 'Logout' button 
   - move to Manager Sign in page
 - after click user profile of user_list 
   - move to Channel-DirectMessage
 
-#### 6'. Channel-DirectMessage ('/channel/:channel_hash')
+#### 6'. Channel-DirectChannel ('/channel/:channel_hash')
 - one to one chatting channel
 - display activated user with highlight-box
-- display snippets with activated user
-- same page of Channel-Default, but different in snippet-board
+- display direct messages with activated user
+- same page of Channel-Default, but different in message-board
 - after click user profile of user_list 
-  - activate direct-snippet-board with that user
+  - activate direct-message-board with that user
 - after click 'Send' button 
-  - snippets are sent to direct-snippet-board
+  - messages are sent to direct-message-board
 - after click 'Public' button
   - move to Channel-Default
 
@@ -168,8 +168,8 @@ Left arrow means response of Controller. According to API request, controller co
 - ngOnInit(): Call ShowQR page with 1 button(full_screen) and 1 text(description).
 - onClickFullScreenButton(): Change ShowQR page into full screen.
 7. Channel
-- ngOnInit(): Call Channel page with 1 text(time_limit), 1 UsersList(users_list), 1 DirectMessagesList(dms_list), 1 input(snippet_content) and 2 buttons(snippet_send, sign_out).
-- onClickSnippetSendButton(snippet_content: string): Send a snippet to backend.
+- ngOnInit(): Call Channel page with 1 text(time_limit), 1 UsersList(users_list), 1 DirectMessagesList(dms_list), 1 input(message_content) and 2 buttons(message_send, sign_out).
+- onClickMessageSendButton(message_content: string): Send a message to backend.
 - terminateChannel(): When the time limit of the channel is over, it eliminates all the data of the channel and redirect to ExpiredChannel page.
 - onClickSignOutButton(): Sign out and redirect to SignIn page.
 8. UserAccess
@@ -186,7 +186,7 @@ Left arrow means response of Controller. According to API request, controller co
 - sortByAlarm(): Sort the list of users along alarms. Alarm means there are DMs between users and is shown by a green dot next to profile picture.
 2. DirectMessagesList
 - ngOnInit(): Call getDMByReceiver in DirectMessageService repeatedly and show alarms on the list of users.
-- getDMsById(id: string): Call getDMByReceiver in DirectMessageService and show the list of snippets in the right side of Channel page when a user clicks other users on the list of users.
+- getDMsById(id: string): Call getDMByReceiver in DirectMessageService and show the list of messages in the right side of Channel page when a user clicks other users on the list of users.
 - setDMType(type: string): Set the type of a DM. It will be a notice or not.
 
 #### Service
@@ -311,12 +311,12 @@ The following table divides the implementation into functions and distributes th
 | Channel        | User can see other new user's or deleted user's info of the channel | 3            | 120        | 3      | 서동욱                 |           |
 | Channel        | User can receive messages from the channel                   | 4            | 180        | 3      | 서동욱, 채경완         |     redis   |
 | Channel        | Manager can send notice to the manager's channel             | 2            | 90         | 3      | 이경환                 |           |
-| Channel        | User can see all snippets of the channel                     | 2            | 90         | 3      | 이경환                 |           |
+| Channel        | User can see all messages of the channel                     | 2            | 90         | 3      | 이경환                 |           |
 | Channel  New   | User can make an channel                                     | 2            | 90         | 3      | 채경완                 |           |
 | Direct Message | User can make direct meesage with other user                 | 3            | 120        | 4      | 서동욱                 |           |
 | Direct Message | User can send meesage in direct message                      | 2            | 90         | 4      | 이경환                 |           |
 | Direct Message | User can receive meessage in direct message                  | 2            | 90         | 4      | 채경완                 |           |
-| Direct Message | User can receive alram about new direct message or new snippet of channel | 4            | 180        | 4      | 서동욱, 이경환         |           |
+| Direct Message | User can receive alram about new direct message or new message of channel | 4            | 180        | 4      | 서동욱, 이경환         |           |
 | User Access    | User can change profile or name and access to channel        | 2            | 90         | 4      | 채경완                 |           |
 | Sign Up        | User can make a manager account                              | 2            | 60         | 5      | 서동욱, 채경완 |           |
 | Sign Up        | User can sign In as a manager                                | 2            | 60         | 5      |  채경완, 이경환 |           |
