@@ -1,8 +1,10 @@
-22/10/2018, version 1.1
+05/11/2018, version 1.1
 
 ## Document Revision History
 ```
 Rev. 1.0 2018-10-22 - initial version
+Rev. 1.1 2018-11-05 - update model & api
+
 ```
 
 ## System Architecture
@@ -15,30 +17,29 @@ The chatting system of this project uses web socket without using http used in e
 
 <img width="416" alt="2018-10-21 9 35 29" src="https://user-images.githubusercontent.com/18095606/47267045-4af30600-d579-11e8-87fd-0a8a904e9648.png">
 
-
-## Model 
+## Model
 Below is the ER diagram showing the columns and relationships of the model.
-<img width="486" alt="2018-10-19 10 43 54" src="https://user-images.githubusercontent.com/18095606/47221908-7f878600-d3f0-11e8-8c03-c22b6d6906c9.png">
-
-(In fact, the snippetable_id is one. In the ERDPlus tool, we can only express it as two.)
+<img width="651" alt="2018-11-05 1 34 00" src="https://user-images.githubusercontent.com/18095606/47978494-8d801b00-e101-11e8-8320-f5de58147a4c.png">
 
 ### Model column description
+
 - User: Email and password are used to sign up as a manager. When not in the manager, channel_id is the id of the channel the user is connected to. image is used as the profile image address.
-- Channel: Manager_id  is the id of the user managing the channel. name is the name of the channel, and duration is the duration of the channel.
-- DirectMessage: Sender_id is the id of the user who sent the direct message and receiver_id is the id of the user who received the direct message.
-- Snippet: The snippet_type is a column that identifies whether the snippet_type is an manger's announcement or a general conversation. snippetable_id is the id of the table referenced by the snippet, and snippetable_type is the name of the referencing table. User_id is the id of the user who sent the snippet. content is the content of the conversation entered by the user.
+- Channel: Manager_id is the id of the user managing the channel. Title is the name of the channel, and duration is the duration of the channel.
+- DirectChannel: Sender_id is the id of the user who sent the direct message and receiver_id is the id of the user who received the direct message.
+- ChannelMessage: The channel_id is the ID of the channel to which the message belongs. sender_id is the ID of the user who sent the message. content is the content of the message.
+- DirectMessage: direct_channel_id is the ID value of the Direct Channel to which the message belongs. sender and content are the same as ChannelMessage.
 
 ### Relationship description
+
 - When the user is a manager (is_manager = true), it has a 1: 1 relationship with the channel.
 - When the user is not a manager (is_manager = false), it is a 1: N relationship with the Channel.
-- User is 1: N relationship with Direct Message sent from sender's point of view.
-- User is a 1: N relationship with Direct Message received from the perspective of the receiver.
-- User and Snippet are in 1: N relationship.
-- User model is User: User using Direct Message model is M: N relationship.
-- Channel and Snippet are 1: N if snippetable_id = channel_id and snippetable_type = Channel.
-- Direct Message and Snippet are 1: N if snippetable_id = direct_message_id and snippetable_type = Direct Message.
-
-
+- User is 1: N relationship with Direct Channel sent from sender's point of view.
+- User is a 1: N relationship with Direct Channel received from the perspective of the receiver.
+- User and Channel Message are in 1: N relationship.
+- User and Direct Message are in 1: N relationship.s
+- User model is User: User using Direct Channel model is M: N relationship.
+- Channel and ChannelMessage are in 1: N relationship
+- Direct Channel and Direct Message are in 1:N relationship
 
 ## View
 ![beforesunrise_view_1019_chae 001](https://user-images.githubusercontent.com/26604035/47265518-090b9500-d564-11e8-9553-19235e8bd982.png)
@@ -209,18 +210,46 @@ Left arrow means response of Controller. According to API request, controller co
 #### Frontend relations
 ![image](https://user-images.githubusercontent.com/37106318/47270513-cb306000-d5a7-11e8-822a-0c0d7469820f.png)
 
+### Model column description
+
+- User: Email and password are used to sign up as a manager. When not in the manager, channel_id is the id of the channel the user is connected to. image is used as the profile image address.
+- Channel: Manager_id is the id of the user managing the channel. Title is the name of the channel, and duration is the duration of the channel.
+- DirectChannel: Sender_id is the id of the user who sent the direct message and receiver_id is the id of the user who received the direct message.
+- ChannelMessage: The channel_id is the ID of the channel to which the message belongs. sender_id is the ID of the user who sent the message. content is the content of the message.
+- DirectMessage: direct_channel_id is the ID value of the Direct Channel to which the message belongs. sender and content are the same as ChannelMessage.
+
+### Relationship description
+
+- When the user is a manager (is_manager = true), it has a 1: 1 relationship with the channel.
+- When the user is not a manager (is_manager = false), it is a 1: N relationship with the Channel.
+- User is 1: N relationship with Direct Channel sent from sender's point of view.
+- User is a 1: N relationship with Direct Channel received from the perspective of the receiver.
+- User and Channel Message are in 1: N relationship.
+- User and Direct Message are in 1: N relationship.s
+- User model is User: User using Direct Channel model is M: N relationship.
+- Channel and ChannelMessage are in 1: N relationship
+- Direct Channel and Direct Message are in 1:N relationship
+
+
+
+
+
+
 
 ### Backend design
+
 For functions other than chatting, the data exchange between the frontend and the backend using the HTTP protocol consists of the following restful APIs.
 
-| Model         | API                | GET                                           | POST               | PUT  | DELETE |
-| ------------- | ------------------ | --------------------------------------------- | ------------------ | ---- | ------ |
-| User          | /user            | x                                             | create new user    | edit user info   | x      |
-|               | /session           | x                                             | sign in            | x    | sign out     |
-| Channel       | /channel/:channel_hash       | get specific channel                          | x                  | x    | x      |
-|               | /channel           | x                                             | create new channel | x    | x      |
-| DirectMessage | /dm/:channel_hash            | get specific direct message (giver, receiver) | x                  | x    | x      |
-| Snippet       | /snippet/:type/:id | get snippets by snippet able type & id        | x                  | x    | x      |
+| Model          | API                                  | GET                                            | POST               | PUT  | DELETE   |
+| -------------- | ------------------------------------ | ---------------------------------------------- | ------------------ | ---- | -------- |
+| User           | /user                                | x                                              | create new user    | x    | x        |
+|                | /session                             | x                                              | sign in            | x    | sign out |
+| Channel        | /channel/:channel_hash               | get specific channel                           | x                  | x    | x        |
+|                | /channel                             | x                                              | create new channel | x    | x        |
+| ChannelMessage | /channel/channel_hash/message        | get messages by channel_hash                   | x                  | x    | x        |
+| DirectChannel  | /channel/channel_hash/direct_channel | get specific direct channels of user & channel | x                  | x    | x        |
+| DirectMessage  | /direct_channel/:id/message          | get messages by direct_channel_id              | x                  | x    | x        |
+
 
 ### Websocket protocol design
 
