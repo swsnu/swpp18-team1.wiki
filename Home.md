@@ -5,4 +5,5 @@ django dependencies
 ```
 pip install cors
 pip install PyJWT
+pip install dynaconf
 ```
